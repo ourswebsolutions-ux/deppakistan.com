@@ -11,15 +11,15 @@ function esc(value: string): string {
 function layout(opts: { heading: string; paragraphs: string[]; action?: { label: string; url: string }; footnote?: string }) {
   const p = opts.paragraphs.map((t) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#22252d">${t}</p>`).join("");
   const button = opts.action
-    ? `<p style="margin:22px 0"><a href="${esc(opts.action.url)}" style="display:inline-block;background:#0f3b6a;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:8px">${esc(opts.action.label)}</a></p>
-       <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#6b6f7b">If the button doesn't work, copy this link into your browser:<br><span style="word-break:break-all;color:#0f3b6a">${esc(opts.action.url)}</span></p>`
+    ? `<p style="margin:22px 0"><a href="${esc(opts.action.url)}" style="display:inline-block;background:#c00408;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:8px">${esc(opts.action.label)}</a></p>
+       <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#6b6f7b">If the button doesn't work, copy this link into your browser:<br><span style="word-break:break-all;color:#c00408">${esc(opts.action.url)}</span></p>`
     : "";
   const foot = opts.footnote ? `<p style="margin:18px 0 0;font-size:13px;line-height:1.5;color:#6b6f7b">${opts.footnote}</p>` : "";
   return `<!doctype html><html><body style="margin:0;background:#f4f4f4;font-family:Manrope,Segoe UI,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:28px">
 <tr><td>
-<p style="margin:0 0 20px;font-size:22px;font-weight:800;color:#0f3b6a">${esc(siteConfig.shortName)}<span style="color:#c19b4c">${esc(siteConfig.wordmarkAccent)}</span></p>
+<p style="margin:0 0 20px;font-size:22px;font-weight:800;color:#c8102e">${esc(siteConfig.shortName)} <span style="color:#111111">${esc(siteConfig.wordmarkAccent)}</span></p>
 <h1 style="margin:0 0 14px;font-size:22px;color:#22252d">${esc(opts.heading)}</h1>
 ${p}${button}${foot}
 </td></tr></table>
@@ -54,7 +54,7 @@ export function passwordChangedEmail(to: string, name: string, resetUrl: string)
       paragraphs: [
         `Hi ${esc(name)},`,
         "The password for your account was just changed and other signed-in devices were logged out.",
-        `If this wasn't you, <a href="${esc(resetUrl)}" style="color:#0f3b6a">reset your password</a> immediately and contact support.`,
+        `If this wasn't you, <a href="${esc(resetUrl)}" style="color:#c00408">reset your password</a> immediately and contact support.`,
       ],
     }),
     text: text([`Hi ${name},`, "", "Your password was just changed and other devices were logged out.", `If this wasn't you, reset it now: ${resetUrl}`]),
@@ -90,7 +90,7 @@ export function emailChangeRequestedEmail(to: string, name: string, newEmailMask
       paragraphs: [
         `Hi ${esc(name)},`,
         `Someone signed in to your account asked to change its email to <b>${esc(newEmailMasked)}</b>. Nothing changes until that address is confirmed.`,
-        `If this wasn't you, <a href="${esc(resetUrl)}" style="color:#0f3b6a">reset your password</a> now — it also logs out every device.`,
+        `If this wasn't you, <a href="${esc(resetUrl)}" style="color:#c00408">reset your password</a> now — it also logs out every device.`,
       ],
     }),
     text: text([`Hi ${name},`, "", `A change of your account email to ${newEmailMasked} was requested. Nothing changes until it is confirmed.`, `If this wasn't you, reset your password: ${resetUrl}`]),
@@ -123,7 +123,7 @@ export function emailInUseEmail(to: string, name: string, resetUrl: string): Ema
       paragraphs: [
         `Hi ${esc(name)},`,
         "Another account tried to change its email to this address. It already belongs to your account, so nothing was changed.",
-        `If you've lost access, you can <a href="${esc(resetUrl)}" style="color:#0f3b6a">reset your password</a>.`,
+        `If you've lost access, you can <a href="${esc(resetUrl)}" style="color:#c00408">reset your password</a>.`,
       ],
       footnote: "No action is needed.",
     }),

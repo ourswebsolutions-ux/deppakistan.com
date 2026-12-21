@@ -17,6 +17,7 @@
     "db:seed": "prisma db seed",
     "db:seed:admin": "tsx --conditions=react-server prisma/seed-admin.ts",
     "db:seed:ready-made": "tsx --conditions=react-server prisma/seed-ready-made.ts",
+    "db:seed:store": "tsx --conditions=react-server prisma/seed-store.ts",
     "db:studio": "prisma studio",
     "catalog:sync": "tsx --conditions=react-server scripts/catalog-sync.ts",
     "orders:sweep": "tsx --conditions=react-server scripts/orders-sweep.ts",

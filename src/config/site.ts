@@ -5,12 +5,12 @@ import type { MessageKey } from "@/i18n/translate";
  * here so a rename touches one file.
  */
 export const siteConfig = {
-  name: "VirtuMSG",
-  /** Public origin, used for shareable links. Placeholder until the domain is set. */
-  url: "https://example.com",
-  /** The logo's two-colour wordmark: "Virtu" (navy) + "MSG" (gold). */
-  shortName: "Virtu",
-  wordmarkAccent: "MSG",
+  name: "DEP Pakistan",
+  /** Public origin, used for shareable links. */
+  url: "https://deppakistan.com",
+  /** The logo's two-colour wordmark: "DEP" (red) + "Pakistan" (black). */
+  shortName: "DEP",
+  wordmarkAccent: "Pakistan",
   description:
     "Virtual phone numbers for receiving SMS verification codes from popular services worldwide.",
   tagline: "Receive SMS verification codes online",
@@ -20,7 +20,7 @@ export const siteConfig = {
    * every WhatsApp contact on the site — top-up help and Ready Made delivery.
    * Admins can override it in Admin → Settings.
    */
-  supportWhatsApp: "+923024966223",
+  supportWhatsApp: "+923000909983",
   /** Registered company details for the footer — placeholder until provided. */
   legalEntity: "Company name and registration details will appear here.",
 } as const;
@@ -39,6 +39,7 @@ export type NavGroup = {
 /** Top white header bar. */
 export const mainNav: (NavItem | NavGroup)[] = [
   { label: "nav.price", href: "/price" },
+  { label: "nav.services", href: "/services" },
   { label: "nav.readyMade", href: "/accounts" },
   { label: "nav.blog", href: "/blog" },
   { label: "nav.about", href: "/about" },
@@ -74,6 +75,7 @@ export const accountNav: NavItem[] = [
 /** Footer: primary product links (one row on desktop, like the reference). */
 export const footerNav: NavItem[] = [
   { label: "nav.price", href: "/price" },
+  { label: "nav.services", href: "/services" },
   { label: "nav.readyMade", href: "/accounts" },
   { label: "nav.blog", href: "/blog" },
   { label: "nav.about", href: "/about" },

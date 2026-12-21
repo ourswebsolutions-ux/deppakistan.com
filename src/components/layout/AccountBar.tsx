@@ -40,7 +40,7 @@ export function AccountBar({ user }: { user: AccountBarUser }) {
   const balance = <Money amount={user?.balance ?? 0} currency={user?.currency ?? base} variant="both" approxClassName="text-white/75" />;
 
   return (
-    <div className="bg-primary">
+    <div className="bg-bar">
       {/* Desktop */}
       <PageContainer className="hidden h-[50px] items-center justify-between gap-4 lg:flex">
         <nav aria-label={t("nav.account")} className="flex items-center gap-1">

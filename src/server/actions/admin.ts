@@ -24,6 +24,7 @@ import { createBlogPost, deleteBlogPost, setBlogPostPublished, updateBlogPost, t
 import { saveBlogImage } from "@/server/blog/images";
 import { createMarginRule, deleteMarginRule, updateMarginRule, type MarginInput } from "@/server/admin/margins";
 import { approveTopUp, rejectTopUp } from "@/server/admin/topups";
+import { createStoreItem, deleteStoreItem, deliverStoreOrder, rejectStoreOrder, setStoreItemActive, updateStoreItem, type StoreItemInput } from "@/server/admin/store";
 import {
   activateUser,
   adjustUserWallet,
@@ -216,6 +217,11 @@ export async function adminSaveManualPaymentAction(_prev: FormState, data: FormD
       accountNumber: field(data, "accountNumber").slice(0, 20),
       whatsapp: field(data, "whatsapp").slice(0, 20) || null,
       note: field(data, "note").slice(0, 200),
+      bankName: field(data, "bankName").slice(0, 80),
+      bankAccountTitle: field(data, "bankAccountTitle").slice(0, 80),
+      iban: field(data, "iban").slice(0, 40),
+      binanceId: field(data, "binanceId").slice(0, 20),
+      binanceName: field(data, "binanceName").slice(0, 80),
     }),
   );
 }
@@ -404,4 +410,67 @@ export async function adminBlogDeleteAction(_prev: FormState, data: FormData): P
   const id = intId.safeParse(field(data, "id"));
   if (!id.success) return INVALID;
   return run((a) => deleteBlogPost(a, id.data));
+}
+
+/* -------------------------------------------------------- services shop -- */
+
+function storeItemInput(data: FormData): StoreItemInput {
+  return {
+    title: field(data, "title").slice(0, 200),
+    category: field(data, "category").slice(0, 32),
+    network: field(data, "network").slice(0, 16),
+    description: field(data, "description").slice(0, 1200),
+    specs: {
+      volume: field(data, "volume").slice(0, 80),
+      minutes: field(data, "minutes").slice(0, 80),
+      otherMins: field(data, "otherMins").slice(0, 80),
+      sms: field(data, "sms").slice(0, 80),
+      validity: field(data, "validity").slice(0, 80),
+    },
+    iconUrl: field(data, "iconUrl").slice(0, 520),
+    price: field(data, "price").slice(0, 20),
+    sortOrder: field(data, "sortOrder").slice(0, 6),
+    isActive: data.get("isActive") === "on",
+  };
+}
+
+export async function adminStoreItemCreateAction(_prev: FormState, data: FormData): Promise<FormState> {
+  return run((a) => createStoreItem(a, storeItemInput(data)));
+}
+
+export async function adminStoreItemUpdateAction(_prev: FormState, data: FormData): Promise<FormState> {
+  const id = intId.safeParse(field(data, "id"));
+  if (!id.success) return INVALID;
+  const result = await run((a) => updateStoreItem(a, id.data, storeItemInput(data)));
+  if (result.status === "success") revalidatePath("/services");
+  return result.status === "success" ? { ...result, redirectTo: "/admin/store-services" } : result;
+}
+
+export async function adminStoreItemToggleAction(_prev: FormState, data: FormData): Promise<FormState> {
+  const id = intId.safeParse(field(data, "id"));
+  const active = z.enum(["true", "false"]).safeParse(field(data, "active"));
+  if (!id.success || !active.success) return INVALID;
+  const result = await run((a) => setStoreItemActive(a, id.data, active.data === "true"));
+  revalidatePath("/services");
+  return result;
+}
+
+export async function adminStoreItemDeleteAction(_prev: FormState, data: FormData): Promise<FormState> {
+  const id = intId.safeParse(field(data, "id"));
+  if (!id.success) return INVALID;
+  const result = await run((a) => deleteStoreItem(a, id.data));
+  revalidatePath("/services");
+  return result;
+}
+
+export async function adminStoreOrderDeliverAction(_prev: FormState, data: FormData): Promise<FormState> {
+  const id = uuid.safeParse(field(data, "orderId"));
+  if (!id.success) return INVALID;
+  return run((a) => deliverStoreOrder(a, id.data, field(data, "note").slice(0, 500)));
+}
+
+export async function adminStoreOrderRejectAction(_prev: FormState, data: FormData): Promise<FormState> {
+  const id = uuid.safeParse(field(data, "orderId"));
+  if (!id.success) return INVALID;
+  return run((a) => rejectStoreOrder(a, id.data, field(data, "reason").slice(0, 500)));
 }

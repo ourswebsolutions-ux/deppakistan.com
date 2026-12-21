@@ -1,6 +1,8 @@
 import { Badge } from "@/components/ui/Badge";
 
-const METHOD: Record<string, string> = { easypaisa: "Easypaisa", jazzcash: "JazzCash", crypto: "Crypto" };
+import { PAYMENT_METHOD_LABELS } from "@/lib/payment-methods";
+
+const METHOD = PAYMENT_METHOD_LABELS;
 
 /** Payment provider + method, e.g. "Cryptomus · Crypto" or "Manual · JazzCash". */
 export function ProviderBadge({ provider, method }: { provider: string; method: string }) {

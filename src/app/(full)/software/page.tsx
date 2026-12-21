@@ -23,7 +23,7 @@ export default async function SoftwarePage() {
         </div>
         <span
           aria-hidden="true"
-          className="hidden size-44 shrink-0 rotate-3 items-center justify-center rounded-[40px] bg-[linear-gradient(145deg,#1f5a96,#0f3b6a)] text-white shadow-[0_18px_40px_rgba(15,59,106,0.35)] md:flex"
+          className="hidden size-44 shrink-0 rotate-3 items-center justify-center rounded-[40px] bg-[linear-gradient(145deg,#c00408,#141414)] text-white shadow-[0_18px_40px_rgba(192,4,8,0.35)] md:flex"
         >
           <Icon name="settings" size={92} strokeWidth={1.4} />
         </span>

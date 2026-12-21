@@ -17,6 +17,8 @@ const ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: "/admin/countries", label: "Countries", icon: "globe" },
   { href: "/admin/services", label: "Services", icon: "grid" },
   { href: "/admin/ready-made-accounts", label: "Ready Made Accounts", icon: "box" },
+  { href: "/admin/store-services", label: "Services shop", icon: "gift" },
+  { href: "/admin/store-orders", label: "Service orders", icon: "inbox" },
   { href: "/admin/providers", label: "Providers", icon: "cpu" },
   { href: "/admin/pricing", label: "Pricing", icon: "trendingUp" },
   { href: "/admin/custom-margins", label: "Custom Margins", icon: "zap" },

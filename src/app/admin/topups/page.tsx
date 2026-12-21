@@ -1,3 +1,4 @@
+import { paymentMethodLabel } from "@/lib/payment-methods";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminFilters } from "@/components/admin/AdminFilters";
@@ -19,7 +20,7 @@ export const metadata: Metadata = { title: "Top-ups" };
 
 const STATUSES = { pending: "pending", approved: "paid", rejected: "rejected" } as const;
 
-/** Manual Easypaisa / JazzCash top-up requests awaiting (or after) administrator review. */
+/** Manual (Easypaisa / bank / Binance Pay) top-up requests awaiting (or after) administrator review. */
 export default async function AdminTopUpsPage({ searchParams }: PageProps<"/admin/topups">) {
   await requireAdminPage("/admin/topups");
   const sp = await searchParams;
@@ -35,7 +36,7 @@ export default async function AdminTopUpsPage({ searchParams }: PageProps<"/admi
 
   return (
     <Card>
-      <PageHeader title="Manual top-ups" description={`${pendingCount} waiting for verification · Easypaisa / JazzCash requests submitted by customers`} />
+      <PageHeader title="Manual top-ups" description={`${pendingCount} waiting for verification · Easypaisa / bank / Binance Pay requests submitted by customers`} />
       <AdminFilters
         action="/admin/topups"
         active={Boolean(q || one(sp.status) || userId || range.preset !== "all")}
@@ -74,7 +75,7 @@ export default async function AdminTopUpsPage({ searchParams }: PageProps<"/admi
           },
           { header: "Customer", cell: (p) => <Link href={`/admin/users/${p.user.id}`} className="block max-w-48 truncate hover:text-primary">{p.user.email}</Link> },
           { header: "Amount", className: "text-end font-semibold tabular-nums", cell: (p) => formatPrice(p.amount, p.currency) },
-          { header: "Method", cell: (p) => (p.method === "jazzcash" ? "JazzCash" : "Easypaisa") },
+          { header: "Method", cell: (p) => (paymentMethodLabel(p.method)) },
           { header: "Transaction ID", className: "font-mono text-xs", cell: (p) => p.providerPaymentId ?? "—" },
           { header: "Status", cell: (p) => <PaymentStatusBadge status={p.status} manual /> },
           { header: "Submitted", className: "whitespace-nowrap text-fg-muted", cell: (p) => formatShortDateTime(p.createdAt) },

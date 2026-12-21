@@ -21,8 +21,15 @@ import { ConvertedAmount, Money } from "@/components/currency/DisplayCurrency";
 const METHODS = [
   { id: "easypaisa", label: "Easypaisa" },
   { id: "jazzcash", label: "JazzCash" },
+  { id: "bank", label: "Bank transfer" },
+  { id: "binance", label: "Binance Pay" },
 ] as const;
 type Method = (typeof METHODS)[number]["id"];
+
+/** Methods the admin has filled in details for (bank / Binance are optional). */
+function offeredMethods(details: ManualPaymentDetails | null) {
+  return METHODS.filter((m) => (m.id === "bank" ? !!details?.iban : m.id === "binance" ? !!details?.binanceId : true));
+}
 
 function newKey(): string {
   const bytes = new Uint8Array(18);
@@ -30,21 +37,78 @@ function newKey(): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** The receiving account, with copy buttons. */
+/** The receiving accounts (Easypaisa, bank, Binance Pay), with copy buttons. */
 export function PaymentAccount({ details }: { details: ManualPaymentDetails }) {
   const t = useT();
+  const box = "rounded-xl border border-accent/40 bg-accent-tint p-4";
+  const heading = "text-xs font-semibold tracking-wide text-accent uppercase";
+  const grid = "mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2";
+  const value = "flex min-w-0 items-center gap-1.5 font-mono font-semibold tabular-nums";
   return (
-    <div className="rounded-xl border border-accent/40 bg-accent-tint p-4">
-      <p className="text-xs font-semibold tracking-wide text-accent uppercase">Easypaisa / JazzCash</p>
-      <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2">
-        <dt className="text-sm text-fg-muted">{t("topup.accountName")}</dt>
-        <dd className="text-lg font-semibold">{details.accountName}</dd>
-        <dt className="text-sm text-fg-muted">{t("common.number")}</dt>
-        <dd className="flex items-center gap-1.5 font-mono text-lg font-semibold tabular-nums">
-          <bdi>{details.accountNumber}</bdi>
-          <CopyButton value={details.accountNumber.replace(/\s/g, "")} label={t("topup.copyAccount")} className="size-8" />
-        </dd>
-      </dl>
+    <div className="space-y-3">
+      <div className={box}>
+        <p className={heading}>Easypaisa / JazzCash</p>
+        <dl className={grid}>
+          <dt className="text-sm text-fg-muted">{t("topup.accountName")}</dt>
+          <dd className="text-lg font-semibold">{details.accountName}</dd>
+          <dt className="text-sm text-fg-muted">{t("common.number")}</dt>
+          <dd className={cn(value, "text-lg")}>
+            <bdi>{details.accountNumber}</bdi>
+            <CopyButton value={details.accountNumber.replace(/\s/g, "")} label={t("topup.copyAccount")} className="size-8" />
+          </dd>
+        </dl>
+      </div>
+
+      {details.iban && (
+        <div className={box}>
+          <p className={heading}>{t("topup.bankTitle")}</p>
+          <dl className={grid}>
+            {details.bankName && (
+              <>
+                <dt className="text-sm text-fg-muted">{t("topup.bankName")}</dt>
+                <dd className="font-semibold">{details.bankName}</dd>
+              </>
+            )}
+            {details.bankAccountTitle && (
+              <>
+                <dt className="text-sm text-fg-muted">{t("topup.accountName")}</dt>
+                <dd className="font-semibold break-words">{details.bankAccountTitle}</dd>
+              </>
+            )}
+            <dt className="text-sm text-fg-muted">{t("topup.iban")}</dt>
+            <dd className={value}>
+              <bdi className="break-all">{details.iban}</bdi>
+              <CopyButton value={details.iban.replace(/\s/g, "")} label={t("topup.copyIban")} className="size-8 shrink-0" />
+            </dd>
+          </dl>
+        </div>
+      )}
+
+      {details.binanceId && (
+        <div className={box}>
+          <p className={heading}>{t("topup.binanceTitle")}</p>
+          <div className="mt-2 space-y-3">
+            <dl className={cn(grid, "mt-0")}>
+              {details.binanceName && (
+                <>
+                  <dt className="text-sm text-fg-muted">{t("topup.accountName")}</dt>
+                  <dd className="font-semibold">{details.binanceName}</dd>
+                </>
+              )}
+              <dt className="text-sm text-fg-muted">{t("topup.binanceId")}</dt>
+              <dd className={cn(value, "text-lg")}>
+                <bdi>{details.binanceId}</bdi>
+                <CopyButton value={details.binanceId.replace(/\s/g, "")} label={t("topup.copyBinanceId")} className="size-8" />
+              </dd>
+            </dl>
+            <figure className="mx-auto w-fit text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static QR, must stay pixel-exact */}
+              <img src="/payments/binance-qr.png" alt={`${t("topup.binanceTitle")} QR · ${details.binanceId}`} width={176} height={176} className="size-44 rounded-lg border border-line bg-white p-1.5" />
+              <figcaption className="mt-1 max-w-44 text-xs text-fg-muted">{t("topup.binanceScan")}</figcaption>
+            </figure>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -181,7 +245,7 @@ export function ManualTopUpForm({ options, balance }: { options: TopUpOptions; b
       <fieldset>
         <legend className="mb-2 text-sm font-medium">{t("topup.paidWith")}</legend>
         <div className="grid grid-cols-2 gap-2">
-          {METHODS.map((m) => (
+          {offeredMethods(options.manual).map((m) => (
             <label
               key={m.id}
               className={cn(

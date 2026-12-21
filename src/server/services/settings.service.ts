@@ -12,12 +12,21 @@ import { env } from "@/server/env";
  */
 
 const MaintenanceSchema = z.object({ enabled: z.boolean(), message: z.string().max(300) });
-/** Manual Easypaisa / JazzCash top-ups: where customers send money, and who to contact. */
+/**
+ * Manual top-ups: where customers send money (Easypaisa, bank transfer,
+ * Binance Pay), and who to contact. Bank and Binance fields default to ""
+ * (= that method is hidden) so rows saved before they existed still parse.
+ */
 const ManualPaymentSchema = z.object({
   accountName: z.string().trim().min(2).max(80),
   accountNumber: z.string().trim().regex(/^\+?[\d\s-]{7,20}$/),
   whatsapp: z.string().trim().max(20).nullable(),
   note: z.string().max(200).default(""),
+  bankName: z.string().trim().max(80).default(""),
+  bankAccountTitle: z.string().trim().max(80).default(""),
+  iban: z.string().trim().max(40).default(""),
+  binanceId: z.string().trim().max(20).default(""),
+  binanceName: z.string().trim().max(80).default(""),
 });
 const PricingSchema = z.object({
   markupPercent: z.string().regex(/^\d{1,4}(\.\d{1,2})?$/),
@@ -86,7 +95,17 @@ type Value<K extends Key> = z.infer<(typeof SCHEMAS)[K]>;
 const DEFAULTS: { [K in Key]: () => Value<K> } = {
   maintenance: () => ({ enabled: false, message: "" }),
   // The business's receiving account (public payment details, not secrets). Admins can change them.
-  manual_payment: () => ({ accountName: "Muhammad Usman", accountNumber: "03246623395", whatsapp: siteConfig.supportWhatsApp, note: "" }),
+  manual_payment: () => ({
+    accountName: "Afzal Ali",
+    accountNumber: "03202018000",
+    whatsapp: siteConfig.supportWhatsApp,
+    note: "",
+    bankName: "Faysal Bank",
+    bankAccountTitle: "DEP STROE PAKISTAN",
+    iban: "PK19FAYS3335301000004434",
+    binanceId: "860400964",
+    binanceName: "DEP Pakistan",
+  }),
   currency_markup: () => ({ PKR: "0", INR: "0", BDT: "0" }),
   chatbot_subscription: () => ({ activatedAt: null, expiresAt: null }),
   payment_cryptomus: () => ({

@@ -9,7 +9,7 @@ import type { BlogPostSummary } from "@/types/blog";
 export function BlogImage({ src, className, priority }: { src: string | null; className?: string; priority?: boolean }) {
   if (!src) {
     return (
-      <div className={cn("flex items-center justify-center bg-[radial-gradient(120%_140%_at_85%_20%,#1f5a96_0%,#0f3b6a_45%,#081f3a_100%)] text-white/80", className)} aria-hidden="true">
+      <div className={cn("flex items-center justify-center bg-[radial-gradient(120%_140%_at_85%_20%,#c00408_0%,#5c0204_42%,#111111_100%)] text-white/80", className)} aria-hidden="true">
         <Icon name="article" size={40} />
       </div>
     );

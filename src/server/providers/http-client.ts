@@ -88,7 +88,7 @@ export class ProviderHttpClient {
     let failure: ProviderError | null = null;
     try {
       const res = await this.fetchImpl(url, {
-        headers: { "User-Agent": "VirtuMSG/1.0", Accept: "application/json, text/plain" },
+        headers: { "User-Agent": "DEPPakistan/1.0", Accept: "application/json, text/plain" },
         signal: AbortSignal.timeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS),
         cache: "no-store",
       });

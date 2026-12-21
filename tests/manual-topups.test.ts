@@ -48,14 +48,22 @@ afterEach(() => {
 afterAll(() => db().$disconnect());
 
 describe("manual payment details", () => {
-  it("shows the configured Easypaisa / JazzCash account and a WhatsApp link", async () => {
+  it("shows the configured Easypaisa, bank and Binance accounts and a WhatsApp link", async () => {
     const o = await getTopUpOptions();
     expect(o).toMatchObject({
       available: true,
       flow: "manual",
-      manual: { accountName: "Muhammad Usman", accountNumber: "03246623395", whatsapp: "+923024966223", whatsappDigits: "923024966223" },
+      manual: {
+        accountName: "Afzal Ali",
+        accountNumber: "03202018000",
+        whatsapp: "+923000909983",
+        whatsappDigits: "923000909983",
+        bankName: "Faysal Bank",
+        iban: "PK19FAYS3335301000004434",
+        binanceId: "860400964",
+      },
     });
-    expect(o.methods.map((m) => m.id)).toEqual(["easypaisa", "jazzcash"]);
+    expect(o.methods.map((m) => m.id)).toEqual(["easypaisa", "jazzcash", "bank", "binance"]);
   });
 
   it("normalizes WhatsApp numbers and transaction IDs", () => {
@@ -79,6 +87,15 @@ describe("customer requests", () => {
     // Manual requests are never polled or expired automatically.
     await reconcilePayments();
     if (r.ok) expect(await getTopUp(u.id, r.payment.id)).toMatchObject({ status: "pending" });
+  });
+
+  it("accepts bank transfer and Binance Pay requests with their labels", async () => {
+    const u = await createUser();
+    const bank = await request(u.id, { method: "bank", transactionId: "FT2412210001" });
+    const binance = await request(u.id, { method: "binance", transactionId: "316542098765432101" });
+    expect(bank).toMatchObject({ ok: true, payment: { status: "pending", methodLabel: "Bank transfer" } });
+    expect(binance).toMatchObject({ ok: true, payment: { status: "pending", methodLabel: "Binance Pay" } });
+    expect((await getBalance(u.id)).balance).toBe(0);
   });
 
   it("validates amount, method and transaction ID", async () => {

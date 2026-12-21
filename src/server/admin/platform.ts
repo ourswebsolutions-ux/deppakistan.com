@@ -625,16 +625,24 @@ export async function saveMaintenance(actor: AdminActor, input: MaintenanceSetti
   return { ok: true, message: saved.enabled ? "Maintenance mode is ON: purchases and top-ups are paused." : "Maintenance mode is off." };
 }
 
-/** The Easypaisa / JazzCash account and WhatsApp contact shown on Add funds. */
+/** The Easypaisa / bank / Binance Pay accounts and WhatsApp contact shown on Add funds. */
 export async function saveManualPayment(actor: AdminActor, input: ManualPaymentSetting): Promise<AdminResult> {
   const accountName = input.accountName.trim();
   const accountNumber = input.accountNumber.trim();
   const whatsapp = input.whatsapp?.trim() || null;
+  const bankName = input.bankName.trim();
+  const bankAccountTitle = input.bankAccountTitle.trim();
+  const iban = input.iban.replace(/\s+/g, "").toUpperCase();
+  const binanceId = input.binanceId.trim();
+  const binanceName = input.binanceName.trim();
   if (accountName.length < 2 || accountName.length > 80) return { ok: false, message: "Enter the account holder's name." };
   if (!/^\+?[\d\s-]{7,20}$/.test(accountNumber)) return { ok: false, message: "Enter the Easypaisa / JazzCash number, e.g. 03246623395." };
   if (whatsapp && !whatsappDigits(whatsapp)) return { ok: false, message: "Enter the WhatsApp number, e.g. +923024966223 or 0302 4966223." };
+  if (iban && !/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(iban)) return { ok: false, message: "Enter the IBAN, e.g. PK19FAYS3335301000004434 (leave empty to hide bank transfer)." };
+  if (iban && (bankName.length < 2 || bankAccountTitle.length < 2)) return { ok: false, message: "Enter the bank name and account title for the IBAN." };
+  if (binanceId && !/^\d{5,20}$/.test(binanceId)) return { ok: false, message: "Enter the Binance Pay ID (digits only), or leave it empty to hide Binance Pay." };
   const before = await getSetting("manual_payment");
-  const saved = await saveSetting("manual_payment", { accountName, accountNumber, whatsapp, note: input.note.trim() });
+  const saved = await saveSetting("manual_payment", { accountName, accountNumber, whatsapp, note: input.note.trim(), bankName, bankAccountTitle, iban, binanceId, binanceName });
   await audit(actor, "manual_payment.update", { type: "setting", id: "manual_payment" }, true, { before, after: saved }, `Manual payment details changed to ${saved.accountName} · ${saved.accountNumber}`);
   return { ok: true, message: "Payment details saved." };
 }

@@ -20,12 +20,14 @@ export const metadata: Metadata = { title: "Payments" };
 
 const STATUSES = ["pending", "processing", "paid", "underpaid", "failed", "cancelled", "expired", "refunded", "rejected"];
 const PROVIDERS = [
-  { value: "manual", label: "Manual (Easypaisa / JazzCash)" },
+  { value: "manual", label: "Manual (Easypaisa / Bank / Binance)" },
   { value: "cryptomus", label: "Cryptomus" },
 ];
 const METHODS = [
   { value: "easypaisa", label: "Easypaisa" },
   { value: "jazzcash", label: "JazzCash" },
+  { value: "bank", label: "Bank transfer" },
+  { value: "binance", label: "Binance Pay" },
   { value: "crypto", label: "Crypto" },
 ];
 

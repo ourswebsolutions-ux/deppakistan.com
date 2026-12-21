@@ -1,0 +1,396 @@
+[
+  {
+    "title": "GPT Shared Account Single User",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "ChatGPT Shared Account for Single User. Get reliable access with a 20 Days Warranty. Account support is available throughout the warranty period.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1500
+  },
+  {
+    "title": "CapCut Pro 6 Months",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Enjoy CapCut Premium for 6 Months with a 160 Days Warranty. Get access to premium editing features and create professional-quality videos with ease.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 5000
+  },
+  {
+    "title": "Official Apple ID Creation on Your Personal Email",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Create your official Apple ID using your own personal email. Secure setup with email OTP verification, custom password, and fast activation.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 2000
+  },
+  {
+    "title": "Fresh Facebook IDs – Unlimited Stock Available",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Fresh Facebook IDs available in bulk with unlimited stock. Suitable for personal and business use. Quick delivery and reliable service. Contact us for bulk requirements and availability.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 299
+  },
+  {
+    "title": "Facebook Monetized Pages Available",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Fresh Facebook Monetized Pages Available. Monetization is already enabled, with $100 withdrawal available to eligible Pakistani bank accounts.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 12000
+  },
+  {
+    "title": "TikTok Followers",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "100% Monetize followers",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 2500
+  },
+  {
+    "title": "All Type Video Editing Services",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Professional video editing services for all types of videos. From short reels and social media videos to promotional, business, YouTube and custom videos — we create high-quality videos with professional editing, effects and smooth transitions.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 2500
+  },
+  {
+    "title": "Ufone Super 5 Call",
+    "category": "CALL_PACKAGE",
+    "network": "UFONE",
+    "description": "",
+    "specs": {
+      "minutes": "5,000",
+      "otherMins": "5,000",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 750
+  },
+  {
+    "title": "Jazz We5 Fantastic",
+    "category": "DATA_PACKAGE",
+    "network": "JAZZ",
+    "description": "",
+    "specs": {
+      "volume": "200GB",
+      "minutes": "20,000",
+      "otherMins": "2,000",
+      "sms": "20,000",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 1350
+  },
+  {
+    "title": "Zong My5",
+    "category": "DATA_PACKAGE",
+    "network": "ZONG",
+    "description": "",
+    "specs": {
+      "volume": "200GB",
+      "minutes": "20,000",
+      "otherMins": "2,000",
+      "sms": "20,000",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 1400
+  },
+  {
+    "title": "Jazz We5 Super Call",
+    "category": "CALL_PACKAGE",
+    "network": "JAZZ",
+    "description": "",
+    "specs": {
+      "minutes": "10,000",
+      "otherMins": "1,000",
+      "sms": "10,000",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 750
+  },
+  {
+    "title": "Ufone Super 5",
+    "category": "DATA_PACKAGE",
+    "network": "UFONE",
+    "description": "",
+    "specs": {
+      "volume": "200GB",
+      "minutes": "20,000",
+      "otherMins": "2,000",
+      "sms": "20,000",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 1400
+  },
+  {
+    "title": "Zong My5 Call",
+    "category": "CALL_PACKAGE",
+    "network": "ZONG",
+    "description": "",
+    "specs": {
+      "minutes": "All-Net Minutes 5,000",
+      "sms": "5,000",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 650
+  },
+  {
+    "title": "Netflix Monthly Shared Screen",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Monthly Shared Screen one shared screen access • HD streaming • 30 days validity • Instant activation",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 500
+  },
+  {
+    "title": "Single User Monthly Package – 200GB",
+    "category": "DATA_PACKAGE",
+    "network": "JAZZ",
+    "description": "",
+    "specs": {
+      "volume": "200GB",
+      "minutes": "5,000",
+      "otherMins": "1500",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 3500
+  },
+  {
+    "title": "Single User Monthly Package – 100GB",
+    "category": "DATA_PACKAGE",
+    "network": "JAZZ",
+    "description": "",
+    "specs": {
+      "volume": "100GB",
+      "minutes": "3000",
+      "otherMins": "750",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 3300
+  },
+  {
+    "title": "Single User Monthly Package – 50GB",
+    "category": "DATA_PACKAGE",
+    "network": "JAZZ",
+    "description": "",
+    "specs": {
+      "volume": "50GB",
+      "minutes": "3000",
+      "otherMins": "500",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 2900
+  },
+  {
+    "title": "Single User Monthly Package – 25GB",
+    "category": "DATA_PACKAGE",
+    "network": "JAZZ",
+    "description": "",
+    "specs": {
+      "volume": "25GB",
+      "minutes": "3000",
+      "otherMins": "500",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 2500
+  },
+  {
+    "title": "Single User Monthly Package – 20GB",
+    "category": "DATA_PACKAGE",
+    "network": "JAZZ",
+    "description": "",
+    "specs": {
+      "volume": "20GB",
+      "minutes": "3000",
+      "otherMins": "300",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 2400
+  },
+  {
+    "title": "Single User Monthly Package – 15GB",
+    "category": "DATA_PACKAGE",
+    "network": "JAZZ",
+    "description": "",
+    "specs": {
+      "volume": "15GB",
+      "minutes": "3000",
+      "otherMins": "300",
+      "validity": "30 Days"
+    },
+    "iconUrl": null,
+    "pricePkr": 2100
+  },
+  {
+    "title": "NordVPN – 3 Months",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Private NordVPN account with 3 months subscription and warranty.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1500
+  },
+  {
+    "title": "ExpressVPN – 25 Days",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Private ExpressVPN account with 25 days subscription and warranty.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1000
+  },
+  {
+    "title": "HeyGen – 600 Credits",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Private HeyGen account with 600 credits and 25 days subscription warranty.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 5500
+  },
+  {
+    "title": "HeyGen – 200 Credits",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Private HeyGen account with 200 credits and unlimited video generation. Includes 25 days subscription warranty.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 15000
+  },
+  {
+    "title": "GenSpark – 25 Days",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Private GenSpark account with 25 days subscription and warranty.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 4500
+  },
+  {
+    "title": "Canva Pro – 1 Year",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Canva Pro yearly account for creative designs, templates and professional content creation.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 500
+  },
+  {
+    "title": "Canva Pro – Admin Panel",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Canva Pro yearly Admin Panel account with access to premium creative features.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 5000
+  },
+  {
+    "title": "Gemini Pro – 18 Months",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Private Gemini Pro account with 18 months access and claim warranty",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1500
+  },
+  {
+    "title": "ElevenLabs Creator Plan – 50K Credits",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "ElevenLabs Creator Pro Plan with 50,000 credits, activated on the customer's email. Includes 25 days subscription warranty.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 2500
+  },
+  {
+    "title": "Higgsfield Plus Plan",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Higgsfield Plus private account with premium features and 15 days subscription warranty.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 8500
+  },
+  {
+    "title": "Instagram followers",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "100% Real Followers",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1500
+  },
+  {
+    "title": "Facebook Followers (1000)",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "100% Real",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1500
+  },
+  {
+    "title": "Facebook Group Members (1000)",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "100% Real",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1500
+  },
+  {
+    "title": "ChatGPT Plus",
+    "category": "AI_TOOL",
+    "network": "OTHER",
+    "description": "ChatGPT Plus Account 25 Days Warranty",
+    "specs": null,
+    "iconUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/ChatGPT-Logo.png",
+    "pricePkr": 2500
+  },
+  {
+    "title": "Super Grok Private Account",
+    "category": "AI_TOOL",
+    "network": "OTHER",
+    "description": "Super Grok Private Account Premium Service with 20 Days Warranty. Reliable service with professional support.",
+    "specs": null,
+    "iconUrl": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grok.png",
+    "pricePkr": 3500
+  },
+  {
+    "title": "CapCut Pro – 1 Month",
+    "category": "DIGITAL_SERVICE",
+    "network": "OTHER",
+    "description": "Get CapCut Pro for 1 Month with premium editing features. Supports both Android and Apple/iOS devices with login access on up to 2 devices. Includes a 25-day warranty and access to premium CapCut features for professional video editing.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1500
+  },
+  {
+    "title": "Surfshark VPN – 2 Months",
+    "category": "AI_TOOL",
+    "network": "OTHER",
+    "description": "Private Surfshark VPN account with 2 months subscription and warranty.",
+    "specs": null,
+    "iconUrl": null,
+    "pricePkr": 1500
+  }
+]

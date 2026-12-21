@@ -1,3 +1,4 @@
+import { paymentMethodLabel } from "@/lib/payment-methods";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,7 +25,7 @@ export default async function AdminTopUpPage({ params }: PageProps<"/admin/topup
   if (!data || data.payment.provider !== "manual") notFound();
   const p = data.payment;
   const amount = formatPrice(p.amount, p.currency);
-  const method = p.method === "jazzcash" ? "JazzCash" : "Easypaisa";
+  const method = paymentMethodLabel(p.method);
   const own = p.user.id === admin.id;
 
   return (

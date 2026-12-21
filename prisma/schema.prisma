@@ -65,6 +65,7 @@ model User {
   applications    PartnerApplication[]
   payments        Payment[]
   readyMadeOrders ReadyMadeOrder[]
+  storeOrders     StoreOrder[]
 
   @@index([role])
   @@index([status, createdAt])
@@ -704,4 +705,84 @@ model BlogPost {
   @@index([published, publishedAt])
   @@index([category])
   @@map("blog_posts")
+}
+
+/// Services shop (Admin → Store services): mobile data / call packages, digital
+/// services and AI tools sold for a fixed admin-set price and delivered
+/// manually (an administrator activates it, then marks the order delivered).
+model StoreItem {
+  id          Int               @id @default(autoincrement())
+  title       String            @db.VarChar(160)
+  category    StoreItemCategory
+  /// Mobile network for packages (JAZZ, ZONG, UFONE, TELENOR), otherwise OTHER.
+  network     String            @default("OTHER") @db.VarChar(16)
+  description String            @default("") @db.VarChar(1000)
+  /// Package details shown as chips: { volume, minutes, otherMins, sms, validity } (all optional strings).
+  specs       Json?
+  /// /services/icons/<file> or an https image URL; null = network logo / initials.
+  iconUrl     String?           @map("icon_url") @db.VarChar(500)
+  /// Customer price in the platform currency.
+  price       Decimal           @db.Decimal(18, 4)
+  currency    String            @db.Char(3)
+  isActive    Boolean           @default(true) @map("is_active")
+  sortOrder   Int               @default(0) @map("sort_order")
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  orders StoreOrder[]
+
+  @@index([isActive, category, sortOrder])
+  @@map("store_items")
+}
+
+enum StoreItemCategory {
+  DATA_PACKAGE
+  CALL_PACKAGE
+  DIGITAL_SERVICE
+  AI_TOOL
+}
+
+enum StoreOrderStatus {
+  /// Paid from the wallet; waiting for an administrator to deliver it.
+  PENDING
+  /// Delivered by an administrator (final).
+  DELIVERED
+  /// Rejected by an administrator; the charge was refunded to the wallet (final).
+  REJECTED
+}
+
+model StoreOrder {
+  id             String            @id @default(uuid()) @db.Char(36)
+  /// Short public reference the customer gives support, e.g. "SV-7K3F9Q2A".
+  reference      String            @unique @db.VarChar(16)
+  userId         String            @map("user_id") @db.Char(36)
+  /// The item bought (null once an admin deletes it; the snapshot below stays).
+  itemId         Int?              @map("item_id")
+  /// Snapshot of what was bought, as shown to the customer.
+  title          String            @db.VarChar(160)
+  category       StoreItemCategory
+  network        String            @db.VarChar(16)
+  /// Charged to the customer, in currency.
+  price          Decimal           @db.Decimal(18, 4)
+  currency       String            @db.Char(3)
+  /// What to activate it on: a mobile number (packages) or an email / WhatsApp number.
+  deliverTo      String            @map("deliver_to") @db.VarChar(120)
+  note           String            @default("") @db.VarChar(300)
+  status         StoreOrderStatus  @default(PENDING)
+  /// Shown to the customer: delivery details or the rejection reason.
+  adminNote      String            @default("") @map("admin_note") @db.VarChar(500)
+  reviewedBy     String?           @map("reviewed_by") @db.Char(36)
+  reviewedAt     DateTime?         @map("reviewed_at")
+  idempotencyKey String            @map("idempotency_key") @db.VarChar(64)
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  user User       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  item StoreItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([itemId])
+  @@index([status, createdAt])
+  @@map("store_orders")
 }

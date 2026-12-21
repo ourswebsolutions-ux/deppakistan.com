@@ -75,9 +75,9 @@ describe("translator", () => {
 });
 
 describe("WhatsApp contact", () => {
-  it("uses +923024966223 as the single support number, as wa.me digits", () => {
-    expect(siteConfig.supportWhatsApp).toBe("+923024966223");
-    expect(whatsappDigits(siteConfig.supportWhatsApp)).toBe("923024966223");
+  it("uses +923000909983 as the single support number, as wa.me digits", () => {
+    expect(siteConfig.supportWhatsApp).toBe("+923000909983");
+    expect(whatsappDigits(siteConfig.supportWhatsApp)).toBe("923000909983");
     expect(whatsappDigits("0302 4966223")).toBe("923024966223");
   });
 

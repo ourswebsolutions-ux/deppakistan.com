@@ -21,7 +21,7 @@ export default async function FaqPage() {
           <h1 className="mb-4 text-3xl font-semibold">{t("nav.faq")}</h1>
           <span
             aria-hidden="true"
-            className="hidden size-20 -rotate-6 items-center justify-center rounded-3xl bg-primary text-white shadow-[0_10px_24px_rgba(15,59,106,0.35)] sm:flex"
+            className="hidden size-20 -rotate-6 items-center justify-center rounded-3xl bg-primary text-white shadow-[0_10px_24px_rgba(192,4,8,0.35)] sm:flex"
           >
             <span className="text-5xl font-extrabold">?</span>
           </span>

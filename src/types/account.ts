@@ -176,6 +176,13 @@ export type ManualPaymentDetails = {
   /** International digits for a wa.me link, when the number is valid. */
   whatsappDigits: string | null;
   note: string;
+  /** Bank transfer details; empty strings = not offered. */
+  bankName: string;
+  bankAccountTitle: string;
+  iban: string;
+  /** Binance Pay; empty = not offered. */
+  binanceId: string;
+  binanceName: string;
 };
 
 export type TopUpMethod = { id: string; label: string; description?: string; kind: string };

@@ -15,7 +15,7 @@ import { PaymentProviderError, type PaymentMethodInfo, type PaymentProvider, typ
  */
 export class ManualPaymentProvider implements PaymentProvider {
   readonly id = "manual";
-  readonly label = "Manual Easypaisa / JazzCash";
+  readonly label = "Manual (Easypaisa / Bank / Binance)";
   readonly live = true;
   readonly flow = "manual" as const;
 
@@ -23,6 +23,8 @@ export class ManualPaymentProvider implements PaymentProvider {
     return [
       { id: "easypaisa", label: "Easypaisa", description: "Send from your Easypaisa account", kind: "local" },
       { id: "jazzcash", label: "JazzCash", description: "Send from your JazzCash account", kind: "local" },
+      { id: "bank", label: "Bank transfer", description: "Send to our bank account (IBAN)", kind: "bank_transfer" },
+      { id: "binance", label: "Binance Pay", description: "Pay with Binance Pay (ID or QR)", kind: "crypto" },
     ];
   }
 

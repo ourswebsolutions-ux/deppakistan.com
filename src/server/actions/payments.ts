@@ -49,7 +49,7 @@ export async function verifyTopUpAction(paymentId: unknown): Promise<TopUpResult
 
 const manualSchema = z.object({
   amount: z.string().max(20),
-  method: z.enum(["easypaisa", "jazzcash"]),
+  method: z.enum(["easypaisa", "jazzcash", "bank", "binance"]),
   transactionId: z.string().max(60),
   note: z.string().max(300).optional(),
   /** Generated once per form so a double submit creates one request. */

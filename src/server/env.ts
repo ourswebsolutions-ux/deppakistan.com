@@ -44,7 +44,7 @@ const schema = z.object({
   SMTP_SECURE: bool("false"),
   SMTP_USER: z.string().min(1).optional(),
   SMTP_PASSWORD: z.string().min(1).optional(),
-  MAIL_FROM: z.string().min(3).default("VirtuMSG <no-reply@example.com>"),
+  MAIL_FROM: z.string().min(3).default("DEP Pakistan <no-reply@example.com>"),
   /** Write emails to .data/outbox instead of sending (local testing of production builds). */
   MAIL_OUTBOX: bool("false"),
 

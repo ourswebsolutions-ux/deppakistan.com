@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Combobox } from "@/components/ui/Combobox";
 import { Checkbox, Field, Input, Textarea } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
+import { Select } from "@/components/ui/Select";
 import { useResultToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
@@ -403,12 +404,22 @@ export function ManualPaymentForm({
   accountNumber,
   whatsapp,
   note,
+  bankName,
+  bankAccountTitle,
+  iban,
+  binanceId,
+  binanceName,
 }: {
   action: Action;
   accountName: string;
   accountNumber: string;
   whatsapp: string | null;
   note: string;
+  bankName: string;
+  bankAccountTitle: string;
+  iban: string;
+  binanceId: string;
+  binanceName: string;
 }) {
   const [state, run] = useFormAction(action);
   useResultToast(state);
@@ -424,6 +435,32 @@ export function ManualPaymentForm({
           {(p) => <Input {...p} name="accountNumber" inputMode="tel" defaultValue={accountNumber} maxLength={20} />}
         </Field>
       </div>
+      <fieldset className="space-y-4 rounded-lg border border-line p-4">
+        <legend className="px-1 text-sm font-semibold">Bank transfer (leave IBAN empty to hide)</legend>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Field label="Bank name">
+            {(p) => <Input {...p} name="bankName" defaultValue={bankName} maxLength={80} />}
+          </Field>
+          <Field label="Account title">
+            {(p) => <Input {...p} name="bankAccountTitle" defaultValue={bankAccountTitle} maxLength={80} />}
+          </Field>
+        </div>
+        <Field label="IBAN" hint="e.g. PK19FAYS3335301000004434">
+          {(p) => <Input {...p} name="iban" defaultValue={iban} maxLength={40} className="font-mono" />}
+        </Field>
+      </fieldset>
+      <fieldset className="space-y-4 rounded-lg border border-line p-4">
+        <legend className="px-1 text-sm font-semibold">Binance Pay (leave ID empty to hide)</legend>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Field label="Binance Pay ID">
+            {(p) => <Input {...p} name="binanceId" inputMode="numeric" defaultValue={binanceId} maxLength={20} className="font-mono" />}
+          </Field>
+          <Field label="Binance name">
+            {(p) => <Input {...p} name="binanceName" defaultValue={binanceName} maxLength={80} />}
+          </Field>
+        </div>
+        <p className="text-xs text-fg-muted">The QR code shown to customers is the image public/payments/binance-qr.png. Replace that file if the Binance account changes.</p>
+      </fieldset>
       <Field label="WhatsApp help number" hint="e.g. +923024966223 or 0302 4966223. Leave empty to hide WhatsApp help.">
         {(p) => <Input {...p} name="whatsapp" inputMode="tel" defaultValue={whatsapp ?? ""} maxLength={20} />}
       </Field>
@@ -490,7 +527,7 @@ export function TopUpReviewForms({ approve, reject, paymentId, summary }: { appr
       >
         <p className="font-medium">Are you sure you want to approve this payment and credit the user&apos;s wallet?</p>
         <p>{summary}</p>
-        <Alert tone="warning">Only approve after you have found this exact amount and transaction ID in the Easypaisa / JazzCash statement.</Alert>
+        <Alert tone="warning">Only approve after you have found this exact amount and transaction ID in the Easypaisa / JazzCash, bank or Binance Pay statement.</Alert>
       </Confirm>
       <Confirm
         open={asking === "reject"}
@@ -746,5 +783,149 @@ export function CurrencyMarkupForm({ action, rates, markup }: { action: Action; 
       <FormMessage state={state} />
       <SubmitButton>Save conversion tax</SubmitButton>
     </form>
+  );
+}
+
+/* -------------------------------------------------------- services shop -- */
+
+const STORE_CATEGORY_OPTIONS = [
+  { value: "DATA_PACKAGE", label: "Data package" },
+  { value: "CALL_PACKAGE", label: "Call package" },
+  { value: "DIGITAL_SERVICE", label: "Digital service" },
+  { value: "AI_TOOL", label: "AI tool" },
+];
+const STORE_NETWORK_OPTIONS = [
+  { value: "OTHER", label: "Other / none" },
+  { value: "JAZZ", label: "Jazz" },
+  { value: "ZONG", label: "Zong" },
+  { value: "UFONE", label: "Ufone" },
+  { value: "TELENOR", label: "Telenor" },
+];
+
+export type StoreItemFormValues = {
+  id?: number;
+  title: string;
+  category: string;
+  network: string;
+  description: string;
+  volume: string;
+  minutes: string;
+  otherMins: string;
+  sms: string;
+  validity: string;
+  iconUrl: string;
+  price: string;
+  sortOrder: string;
+  isActive: boolean;
+};
+
+/** Create or edit a services-shop item. Everything is validated again on the server. */
+export function StoreItemForm({ action, initial, currency, submitLabel }: { action: Action; initial: StoreItemFormValues; currency: string; submitLabel: string }) {
+  const [state, run] = useFormAction(action);
+  useResultToast(state);
+  const [category, setCategory] = useState(initial.category);
+  const isPackage = category === "DATA_PACKAGE" || category === "CALL_PACKAGE";
+  return (
+    <form action={run} className="space-y-4">
+      {initial.id !== undefined && <input type="hidden" name="id" value={initial.id} />}
+      <Field label="Title" required>
+        {(p) => <Input {...p} name="title" defaultValue={initial.title} maxLength={160} required placeholder="e.g. Jazz Weekly Super" />}
+      </Field>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Field label="Category" required>
+          {(p) => <Select {...p} name="category" value={category} onChange={(e) => setCategory(e.target.value)} options={STORE_CATEGORY_OPTIONS} />}
+        </Field>
+        <Field label="Network">{(p) => <Select {...p} name="network" defaultValue={initial.network} options={STORE_NETWORK_OPTIONS} />}</Field>
+        <Field label={`Price (${currency})`} required hint="Customers also see it converted, e.g. ≈ Rs.">
+          {(p) => <Input {...p} name="price" inputMode="decimal" defaultValue={initial.price} maxLength={20} required placeholder="e.g. 4.82" />}
+        </Field>
+      </div>
+      {isPackage && (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+          <Field label="Data">{(p) => <Input {...p} name="volume" defaultValue={initial.volume} maxLength={60} placeholder="200GB" />}</Field>
+          <Field label="Minutes">{(p) => <Input {...p} name="minutes" defaultValue={initial.minutes} maxLength={60} placeholder="20,000" />}</Field>
+          <Field label="Other networks">{(p) => <Input {...p} name="otherMins" defaultValue={initial.otherMins} maxLength={60} placeholder="2,000" />}</Field>
+          <Field label="SMS">{(p) => <Input {...p} name="sms" defaultValue={initial.sms} maxLength={60} placeholder="20,000" />}</Field>
+          <Field label="Validity">{(p) => <Input {...p} name="validity" defaultValue={initial.validity} maxLength={60} placeholder="30 Days" />}</Field>
+        </div>
+      )}
+      <Field label="Description" hint="Shown on the card (up to 1000 characters).">
+        {(p) => <Textarea {...p} name="description" defaultValue={initial.description} rows={3} maxLength={1000} />}
+      </Field>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_160px]">
+        <Field label="Icon" hint="A site path like /services/icons/netflix.jpg or an https:// image URL. Empty = network colour tile.">
+          {(p) => <Input {...p} name="iconUrl" defaultValue={initial.iconUrl} maxLength={500} dir="ltr" />}
+        </Field>
+        <Field label="Sort order" hint="Lower comes first.">
+          {(p) => <Input {...p} name="sortOrder" type="number" min={0} max={9999} step={1} defaultValue={initial.sortOrder} />}
+        </Field>
+      </div>
+      <Checkbox name="isActive" defaultChecked={initial.isActive} label="On sale (shown on /services)" />
+      <FormMessage state={state} />
+      <SubmitButton>{submitLabel}</SubmitButton>
+    </form>
+  );
+}
+
+/** Deliver (with an optional message) or reject with a reason; a rejection refunds the charge. */
+export function StoreOrderReviewForms({ deliver, reject, orderId, summary }: { deliver: Action; reject: Action; orderId: string; summary: string }) {
+  const [deliverState, runDeliver] = useFormAction(deliver);
+  const [rejectState, runReject] = useFormAction(reject);
+  useResultToast(deliverState);
+  useResultToast(rejectState);
+  const [asking, setAsking] = useState<"deliver" | "reject" | null>(null);
+  const [note, setNote] = useState("");
+  const [reason, setReason] = useState("");
+  const deliverRef = useRef<HTMLFormElement>(null);
+  const rejectRef = useRef<HTMLFormElement>(null);
+  return (
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap justify-end gap-1.5">
+        <Button type="button" size="xs" onClick={() => setAsking("deliver")}>
+          Delivered
+        </Button>
+        <Button type="button" size="xs" variant="outline" className="!bg-danger-tint !text-danger hover:!bg-danger hover:!text-white" onClick={() => setAsking("reject")}>
+          Reject &amp; refund
+        </Button>
+      </div>
+      <form ref={deliverRef} action={runDeliver} className="hidden">
+        <input type="hidden" name="orderId" value={orderId} />
+        <input type="hidden" name="note" value={note} />
+      </form>
+      <form ref={rejectRef} action={runReject} className="hidden">
+        <input type="hidden" name="orderId" value={orderId} />
+        <input type="hidden" name="reason" value={reason} />
+      </form>
+      <Confirm
+        open={asking === "deliver"}
+        title="Mark as delivered?"
+        cta="Mark delivered"
+        onCancel={() => setAsking(null)}
+        onConfirm={() => {
+          setAsking(null);
+          deliverRef.current?.requestSubmit();
+        }}
+      >
+        <p>{summary}</p>
+        <p className="text-sm text-fg-muted">Optional message for the customer (e.g. login details or “Activated on 0300…”):</p>
+        <Textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} aria-label="Message for the customer" />
+      </Confirm>
+      <Confirm
+        open={asking === "reject"}
+        title="Reject and refund?"
+        cta="Reject & refund"
+        danger
+        disabled={reason.trim().length < 3}
+        onCancel={() => setAsking(null)}
+        onConfirm={() => {
+          setAsking(null);
+          rejectRef.current?.requestSubmit();
+        }}
+      >
+        <p>{summary}</p>
+        <p>The full price goes back to the customer&apos;s wallet. The customer sees this reason.</p>
+        <Textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} maxLength={500} placeholder="e.g. Out of stock today." aria-label="Rejection reason" />
+      </Confirm>
+    </div>
   );
 }

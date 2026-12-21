@@ -33,7 +33,7 @@ export default async function AdminSettingsPage() {
       <SettingsSection
         id="manual-payment"
         title="Manual payments"
-        description="The Easypaisa / JazzCash account customers send money to, and the WhatsApp number for help. Shown on Add funds."
+        description="The Easypaisa, bank and Binance Pay accounts customers send money to, and the WhatsApp number for help. Shown on Add funds."
       >
         <ManualPaymentForm
           action={adminSaveManualPaymentAction}
@@ -41,6 +41,11 @@ export default async function AdminSettingsPage() {
           accountNumber={s.manual.accountNumber}
           whatsapp={s.manual.whatsapp}
           note={s.manual.note}
+          bankName={s.manual.bankName}
+          bankAccountTitle={s.manual.bankAccountTitle}
+          iban={s.manual.iban}
+          binanceId={s.manual.binanceId}
+          binanceName={s.manual.binanceName}
         />
       </SettingsSection>
       <SettingsSection

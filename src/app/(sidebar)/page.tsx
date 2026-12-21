@@ -153,7 +153,7 @@ function HowItWorks({ t }: { t: Translator }) {
                 className="absolute top-10 start-24 hidden h-px w-[calc(100%-6rem)] border-t-2 border-dashed border-primary-tint-border sm:block"
               />
             )}
-            <span className="flex size-20 items-center justify-center rounded-full bg-primary text-white shadow-[0_6px_16px_rgba(15,59,106,0.35)]">
+            <span className="flex size-20 items-center justify-center rounded-full bg-primary text-white shadow-[0_6px_16px_rgba(192,4,8,0.35)]">
               <Icon name={step.icon} size={34} strokeWidth={1.6} />
             </span>
             <p className="mt-4 max-w-40 text-lg leading-snug font-semibold">{t(step.title)}</p>

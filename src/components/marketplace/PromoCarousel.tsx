@@ -40,10 +40,10 @@ export function PromoCarousel() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-[radial-gradient(120%_140%_at_85%_20%,#1f5a96_0%,#0f3b6a_45%,#081f3a_100%)] text-white shadow-card">
+      <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-[radial-gradient(120%_140%_at_85%_20%,#c00408_0%,#5c0204_42%,#111111_100%)] text-white shadow-card">
         {/* Decorative rings */}
-        <div aria-hidden="true" className="pointer-events-none absolute -top-16 -end-16 size-72 rounded-full border-[28px] border-accent/25" />
-        <div aria-hidden="true" className="pointer-events-none absolute -end-4 -bottom-24 size-56 rounded-full bg-accent/25 blur-2xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-16 -end-16 size-72 rounded-full border-[28px] border-white/10" />
+        <div aria-hidden="true" className="pointer-events-none absolute -end-4 -bottom-24 size-56 rounded-full bg-[#ff2a30]/25 blur-2xl" />
 
         <div className="relative flex min-h-[230px] flex-col justify-between gap-5 p-5 sm:min-h-[260px] sm:px-14 sm:py-8">
           <div className="flex items-center gap-2 text-lg font-semibold">
@@ -64,7 +64,7 @@ export function PromoCarousel() {
                   {t(slide.title)}
                 </p>
                 <p className="mt-2 text-lg text-white/85 sm:text-2xl">{t(slide.subtitle)}</p>
-                <p className="mt-1 text-lg font-bold text-primary sm:text-2xl">{t(slide.accent)}</p>
+                <p className="mt-1 text-lg font-bold text-[#ff8a8d] sm:text-2xl">{t(slide.accent)}</p>
               </div>
               <ButtonLink href={slide.cta.href} size="lg" className="self-start sm:self-auto">
                 {t(slide.cta.label)} <Icon name="arrowRight" size={18} />

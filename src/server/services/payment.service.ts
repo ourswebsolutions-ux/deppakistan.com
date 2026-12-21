@@ -1,4 +1,5 @@
 import "server-only";
+import { PAYMENT_METHOD_LABELS, paymentMethodLabel } from "@/lib/payment-methods";
 import { randomBytes } from "node:crypto";
 import { formatMoney, MONEY_SCALE, parseAmount, toDecimalString, toMinor, topUpFeeFor } from "@/lib/money";
 import { sendEmail } from "@/server/email/mailer";
@@ -126,7 +127,18 @@ export async function getTopUpOptions(): Promise<TopUpOptions> {
     // The fields below describe the first provider (kept for API clients written before several providers existed).
     flow: first?.flow ?? "redirect",
     manual: details
-      ? { accountName: details.accountName, accountNumber: details.accountNumber, whatsapp: details.whatsapp, whatsappDigits: whatsappDigits(details.whatsapp), note: details.note }
+      ? {
+          accountName: details.accountName,
+          accountNumber: details.accountNumber,
+          whatsapp: details.whatsapp,
+          whatsappDigits: whatsappDigits(details.whatsapp),
+          note: details.note,
+          bankName: details.bankName,
+          bankAccountTitle: details.bankAccountTitle,
+          iban: details.iban,
+          binanceId: details.binanceId,
+          binanceName: details.binanceName,
+        }
       : null,
     test: first?.test ?? false,
     currency: first?.currency ?? l.currency,
@@ -143,7 +155,7 @@ export async function getTopUpOptions(): Promise<TopUpOptions> {
 
 type PaymentRow = Prisma.PaymentGetPayload<object>;
 
-const METHOD_LABELS: Record<string, string> = { easypaisa: "Easypaisa", jazzcash: "JazzCash" };
+const METHOD_LABELS = PAYMENT_METHOD_LABELS;
 
 function methodLabel(row: PaymentRow): string {
   if (row.provider === CRYPTOMUS_ID) return "Crypto · Cryptomus";
@@ -654,7 +666,7 @@ export async function createManualTopUp(
   }
   const provider = (await listPaymentProviders()).find((p) => p.flow === "manual");
   if (!provider) return { ok: false, code: "UNAVAILABLE", message: "Manual top-ups aren't available right now." };
-  if (!provider.methods().some((m) => m.id === input.method)) return { ok: false, code: "INVALID", message: "Choose Easypaisa or JazzCash." };
+  if (!provider.methods().some((m) => m.id === input.method)) return { ok: false, code: "INVALID", message: "Choose a payment method." };
 
   const l = limits();
   const amount = parseAmount(input.amount.trim().replace(",", "."));
@@ -664,7 +676,7 @@ export async function createManualTopUp(
     return { ok: false, code: "INVALID", message: `Enter an amount between ${f(l.min)} and ${f(l.max)} ${l.currency}.` };
   }
   const transactionId = normalizeTransactionId(input.transactionId);
-  if (!transactionId) return { ok: false, code: "INVALID", message: "Enter the transaction ID from your Easypaisa / JazzCash receipt (6–40 letters or digits)." };
+  if (!transactionId) return { ok: false, code: "INVALID", message: "Enter the transaction ID from your payment receipt (6–40 letters or digits)." };
   const note = (input.note ?? "").trim().slice(0, 300);
 
   const limit = await hitRateLimit(`payment:create:${userId}`, RATE_LIMITS.paymentCreatePerUser);
@@ -735,7 +747,7 @@ async function notifyAdminOfTopUp(p: PaymentRow) {
       reference: p.reference,
       customer: user?.email ?? "a customer",
       amount: formatMoney(toMinor(p.amount), p.currency),
-      method: p.method === "jazzcash" ? "JazzCash" : "Easypaisa",
+      method: paymentMethodLabel(p.method),
       transactionId: p.providerPaymentId ?? "—",
       url: `${env().APP_URL.replace(/\/$/, "")}/admin/topups/${p.id}`,
     }),
@@ -769,7 +781,7 @@ export async function approveManualTopUp(reviewer: AdminActor | string, paymentI
         amount: toMinor(p.amount),
         type: "DEPOSIT",
         reference: `payment:${p.id}:credit`,
-        description: `Top-up · ${p.method === "jazzcash" ? "JazzCash" : "Easypaisa"} · ${p.reference}`,
+        description: `Top-up · ${paymentMethodLabel(p.method)} · ${p.reference}`,
         paymentId: p.id,
         metadata: { approvedBy: reviewerId },
       },

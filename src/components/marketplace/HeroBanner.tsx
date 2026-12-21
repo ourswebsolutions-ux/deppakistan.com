@@ -23,7 +23,7 @@ export function HeroBanner({
       className={cn(
         "relative overflow-hidden rounded-[var(--radius-card)]",
         solid
-          ? "bg-[linear-gradient(100deg,#0f3b6a_0%,#174b82_60%,#1f5a96_100%)] text-white"
+          ? "bg-[linear-gradient(100deg,#111111_0%,#4a0305_55%,#c00408_100%)] text-white"
           : "border border-primary bg-primary-tint text-fg",
         className,
       )}

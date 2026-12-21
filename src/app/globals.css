@@ -9,65 +9,69 @@
  * Components only ever reference the semantic Tailwind names below.
  * ------------------------------------------------------------------------- */
 :root {
-  /* Brand: deep navy (primary) and metallic gold (accent), from the logo. */
-  --color-primary: #0f3b6a;
-  --color-primary-hover: #0b2f56;
-  --color-primary-soft: #2a5585; /* account-bar tabs */
-  --color-primary-tint: #eaf0f7; /* selected rows, soft buttons */
-  --color-primary-tint-border: #b9cbe0;
-  --color-primary-selected: #d3e0ee; /* selected service tile */
-  --color-accent: #c19b4c;
-  --color-accent-hover: #a9853d;
-  --color-accent-tint: #f8f1e3;
+  /* Brand, from the DEP Pakistan logo: signal red (primary) and ink black (accent, account bar). */
+  --color-primary: #c00408;
+  --color-primary-hover: #9a0306;
+  --color-primary-soft: #2e2e30; /* account-bar tabs (on the black bar) */
+  --color-primary-tint: #fdeced; /* selected rows, soft buttons */
+  --color-primary-tint-border: #f2b8ba;
+  --color-primary-selected: #fad6d7; /* selected service tile */
+  --color-accent: #141414;
+  --color-accent-hover: #2e2e30;
+  --color-accent-tint: #f6f6f6;
+  /* The account bar under the header: black, like the logo's outline. */
+  --color-bar: #141414;
 
   --color-page: #f4f4f4;
   --color-surface: #ffffff;
   --color-surface-muted: #f5f5f5; /* inputs, list rows */
   --color-surface-sunken: #ededed;
 
-  --color-fg: #22252d;
-  --color-fg-muted: #6b6f7b;
-  --color-fg-subtle: #9a9da6;
+  --color-fg: #1c1c1e;
+  --color-fg-muted: #6b6b70;
+  --color-fg-subtle: #9b9ba0;
 
-  --color-line: #e5e7eb;
-  --color-line-strong: #d5d8de;
+  --color-line: #e6e6e8;
+  --color-line-strong: #d6d6da;
 
   --color-success: #2eb872;
   --color-success-tint: #eaf4dd;
   --color-warning: #f5c125;
-  --color-danger: #ef4444;
-  --color-danger-tint: #fdecec;
+  /* Errors lean orange so they stay distinguishable from the brand red. */
+  --color-danger: #e5482b;
+  --color-danger-tint: #fdede9;
 
-  --shadow-card: 0 2px 12px rgba(34, 37, 45, 0.06);
-  --shadow-pop: 0 8px 30px rgba(34, 37, 45, 0.14);
+  --shadow-card: 0 2px 12px rgba(20, 20, 20, 0.06);
+  --shadow-pop: 0 8px 30px rgba(20, 20, 20, 0.14);
 }
 
 [data-theme="dark"] {
-  /* Navy is too dark on dark surfaces: a lighter navy keeps contrast with white text. */
-  --color-primary: #3a6fae;
-  --color-primary-hover: #4a80c0;
-  --color-primary-soft: #1e3a5c;
-  --color-primary-tint: #12263e;
-  --color-primary-tint-border: #29476d;
-  --color-primary-selected: #1b3656;
-  --color-accent: #d2ae62;
-  --color-accent-hover: #e0bf77;
-  --color-accent-tint: #2c2515;
+  /* A brighter red keeps contrast with white text on dark surfaces; accent turns light for text. */
+  --color-primary: #e0262b;
+  --color-primary-hover: #ef4449;
+  --color-primary-soft: #2c2c2f;
+  --color-primary-tint: #2a1213;
+  --color-primary-tint-border: #5c2224;
+  --color-primary-selected: #3b1618;
+  --color-accent: #ececee;
+  --color-accent-hover: #ffffff;
+  --color-accent-tint: #1d1d20;
+  --color-bar: #1a1a1c;
 
-  --color-page: #07111d;
-  --color-surface: #0d1b2b;
-  --color-surface-muted: #13243a;
-  --color-surface-sunken: #1a2f48;
+  --color-page: #0b0b0c;
+  --color-surface: #151517;
+  --color-surface-muted: #1d1d20;
+  --color-surface-sunken: #252528;
 
-  --color-fg: #eef2f7;
-  --color-fg-muted: #a3b1c2;
-  --color-fg-subtle: #6f8096;
+  --color-fg: #f2f2f3;
+  --color-fg-muted: #a9a9b0;
+  --color-fg-subtle: #727278;
 
-  --color-line: #1f3550;
-  --color-line-strong: #2b4666;
+  --color-line: #2a2a2e;
+  --color-line-strong: #3a3a3f;
 
   --color-success-tint: #253e05;
-  --color-danger-tint: #3d1515;
+  --color-danger-tint: #3d1a12;
 
   --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
   --shadow-pop: 0 8px 30px rgba(0, 0, 0, 0.5);
@@ -87,6 +91,7 @@
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
   --color-accent-tint: var(--color-accent-tint);
+  --color-bar: var(--color-bar);
   --color-page: var(--color-page);
   --color-surface: var(--color-surface);
   --color-surface-muted: var(--color-surface-muted);
