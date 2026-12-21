@@ -426,6 +426,10 @@ export const bn: Messages = {
   /* marketplace */
   "market.buyNumber": "নম্বর কিনুন",
   "market.serviceSelection": "সার্ভিস নির্বাচন",
+  "market.tabActivations": "অ্যাক্টিভেশন",
+  "market.tabInternet": "ইন্টারনেট প্যাকেজ",
+  "market.tabCalls": "কল প্যাকেজ",
+  "market.allPackages": "সব প্যাকেজ",
   "market.loadingCatalog": "ক্যাটালগ লোড হচ্ছে",
   "market.loadingCatalogHint": "দাম সিঙ্ক হলেই সার্ভিসগুলো এখানে দেখা যাবে। একটু পরে রিফ্রেশ করুন।",
   "market.allServices": "সব সার্ভিস",

@@ -426,6 +426,10 @@ export const hi: Messages = {
   /* marketplace */
   "market.buyNumber": "नंबर खरीदें",
   "market.serviceSelection": "सेवा का चयन",
+  "market.tabActivations": "एक्टिवेशन",
+  "market.tabInternet": "इंटरनेट पैकेज",
+  "market.tabCalls": "कॉल पैकेज",
+  "market.allPackages": "सभी पैकेज",
   "market.loadingCatalog": "कैटलॉग लोड हो रहा है",
   "market.loadingCatalogHint": "कीमतें सिंक होते ही सेवाएँ यहाँ दिखाई देंगी। थोड़ी देर में रीफ़्रेश करें।",
   "market.allServices": "सभी सेवाएँ",

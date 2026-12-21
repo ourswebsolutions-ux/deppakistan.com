@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/server/auth/session";
 import { getViewer } from "@/server/services/account.service";
 import { listActiveOrders } from "@/server/services/order.service";
 import { getOffersForService, listServices } from "@/server/services/catalog.service";
+import { listStoreItems } from "@/server/services/store.service";
 
 /** Featured first in the sidebar (provider code for WhatsApp); falls back to the first service. */
 const PREFERRED_SERVICE = "wa";
@@ -14,11 +15,13 @@ const PREFERRED_SERVICE = "wa";
  */
 export default async function SidebarLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
-  const [services, viewer, activeOrders] = await Promise.all([
+  const [services, viewer, activeOrders, storeItems] = await Promise.all([
     listServices(),
     getViewer(),
     user ? listActiveOrders(user.id) : [],
+    listStoreItems(),
   ]);
+  const packages = storeItems.filter((i) => i.category === "DATA_PACKAGE" || i.category === "CALL_PACKAGE");
   const initialService = services.find((s) => s.slug === PREFERRED_SERVICE)?.slug ?? services[0]?.slug ?? "";
   const initialOffers = await getOffersForService(initialService);
 
@@ -30,6 +33,7 @@ export default async function SidebarLayout({ children }: { children: React.Reac
         initialOffers={initialOffers}
         viewer={viewer}
         activeOrders={activeOrders}
+        packages={packages}
       />
       <main className="min-w-0 space-y-4">{children}</main>
     </PageContainer>

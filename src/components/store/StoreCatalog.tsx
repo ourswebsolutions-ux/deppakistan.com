@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { ChargeRows, Money } from "@/components/currency/DisplayCurrency";
 import { Alert } from "@/components/ui/Alert";
@@ -106,8 +106,9 @@ export function StoreCatalog({ items, viewer, initialTab }: { items: StoreItemVi
  * Order step: where to activate it, then pay. The server re-checks the item,
  * the price, the delivery target and the balance, and charges atomically.
  */
-function StorePurchaseDialog({ item, viewer, onClose }: { item: StoreItemView | null; viewer: Viewer; onClose: () => void }) {
+export function StorePurchaseDialog({ item, viewer, onClose }: { item: StoreItemView | null; viewer: Viewer; onClose: () => void }) {
   const router = useRouter();
+  const pathname = usePathname();
   const t = useT();
   const [pending, startTransition] = useTransition();
   const [result, setResult] = useState<StorePurchaseResult | null>(null);
@@ -164,7 +165,7 @@ function StorePurchaseDialog({ item, viewer, onClose }: { item: StoreItemView | 
     });
   }
 
-  const next = `/login?next=${encodeURIComponent("/services")}`;
+  const next = `/login?next=${encodeURIComponent(pathname)}`;
 
   return (
     <Modal
@@ -190,7 +191,7 @@ function StorePurchaseDialog({ item, viewer, onClose }: { item: StoreItemView | 
             <ButtonLink href={next} variant="outline">
               {t("nav.login")}
             </ButtonLink>
-            <ButtonLink href={`/register?next=${encodeURIComponent("/services")}`}>{t("rm.createAccount")}</ButtonLink>
+            <ButtonLink href={`/register?next=${encodeURIComponent(pathname)}`}>{t("rm.createAccount")}</ButtonLink>
           </>
         )
       }

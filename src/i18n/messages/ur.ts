@@ -426,6 +426,10 @@ export const ur: Messages = {
   /* marketplace */
   "market.buyNumber": "نمبر خریدیں",
   "market.serviceSelection": "سروس کا انتخاب",
+  "market.tabActivations": "ایکٹیویشنز",
+  "market.tabInternet": "انٹرنیٹ پیکج",
+  "market.tabCalls": "کال پیکج",
+  "market.allPackages": "تمام پیکجز",
   "market.loadingCatalog": "کیٹلاگ لوڈ ہو رہا ہے",
   "market.loadingCatalogHint": "قیمتیں ہم آہنگ ہوتے ہی سروسز یہاں نظر آئیں گی۔ تھوڑی دیر بعد ریفریش کریں۔",
   "market.allServices": "تمام سروسز",

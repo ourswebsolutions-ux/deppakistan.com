@@ -9,9 +9,11 @@ import { Card, CardHeader } from "@/components/ui/Card";
 import { SearchInput } from "@/components/ui/Input";
 import { Skeleton } from "@/components/ui/Spinner";
 import { EmptyState, ErrorState } from "@/components/ui/States";
+import { StorePackageList } from "@/components/store/StorePackageList";
 import { cn } from "@/lib/cn";
 import type { OrderListItem } from "@/types/account";
 import type { OfferGroup, Result, ServiceSummary } from "@/types/catalog";
+import type { StoreItemView } from "@/types/store";
 import { CountryOfferCard } from "./CountryOfferCard";
 import { PurchaseDialog, type PurchaseIntent, type Viewer } from "./PurchaseDialog";
 import { useFavorites } from "./useFavorites";
@@ -20,6 +22,7 @@ import { useOffers } from "./useOffers";
 import { useT } from "@/i18n/client";
 
 type SortKey = "top" | "qty" | "price";
+type MarketTab = "activations" | "internet" | "calls";
 
 /**
  * Left column shared by the home, FAQ and profile pages: pick a service, then
@@ -31,6 +34,7 @@ export function MarketplaceSidebar({
   initialOffers,
   viewer,
   activeOrders = [],
+  packages = [],
 }: {
   services: ServiceSummary[];
   initialService: string;
@@ -38,6 +42,8 @@ export function MarketplaceSidebar({
   viewer: Viewer;
   /** The viewer's live numbers (server-rendered; each card then keeps itself fresh). */
   activeOrders?: OrderListItem[];
+  /** Active services-shop items; data and call packages get their own tabs. */
+  packages?: StoreItemView[];
 }) {
   const pathname = usePathname();
   // Keep the panel on the page where a number closed (to show its outcome);
@@ -48,11 +54,32 @@ export function MarketplaceSidebar({
   const showActive = pathname !== "/profile" && (activeOrders.length > 0 || activePath === pathname);
   const t = useT();
   const [serviceSlug, setServiceSlug] = useState(initialService);
+  const [tab, setTab] = useState<MarketTab>("activations");
   const service = services.find((s) => s.slug === serviceSlug) ?? services[0];
+  const internet = packages.filter((p) => p.category === "DATA_PACKAGE");
+  const calls = packages.filter((p) => p.category === "CALL_PACKAGE");
+  const tabs = <MarketTabs value={tab} onChange={setTab} />;
+
+  if (tab !== "activations") {
+    const isInternet = tab === "internet";
+    return (
+      <aside aria-label={t("market.buyNumber")} className={cn("flex-col gap-4", pathname === "/" ? "flex" : "hidden lg:flex")}>
+        {tabs}
+        <Card className="!pb-4">
+          <CardHeader
+            title={t(isInternet ? "market.tabInternet" : "market.tabCalls")}
+            action={{ label: t("market.allPackages"), href: `/services?category=${isInternet ? "data_package" : "call_package"}` }}
+          />
+          <StorePackageList key={tab} items={isInternet ? internet : calls} viewer={viewer} />
+        </Card>
+      </aside>
+    );
+  }
 
   if (!service) {
     return (
       <aside aria-label={t("market.buyNumber")} className={cn("flex-col gap-4", pathname === "/" ? "flex" : "hidden lg:flex")}>
+        {tabs}
         <Card>
           <CardHeader title={t("market.serviceSelection")} />
           {initialOffers.status === "unavailable" ? (
@@ -73,6 +100,7 @@ export function MarketplaceSidebar({
         pathname === "/" ? "flex" : "hidden lg:flex",
       )}
     >
+      {tabs}
       {showActive && <ActiveNumbers key={pathname} orders={activeOrders} />}
       <Card className="shrink-0 !pb-5">
         <CardHeader title={t("market.serviceSelection")} action={{ label: t("market.allServices"), href: "/price" }} />
@@ -84,6 +112,39 @@ export function MarketplaceSidebar({
         initial={{ key: `service=${initialService}`, result: initialOffers }}
       />
     </aside>
+  );
+}
+
+const MARKET_TABS = [
+  { value: "activations", label: "market.tabActivations" },
+  { value: "internet", label: "market.tabInternet" },
+  { value: "calls", label: "market.tabCalls" },
+] as const;
+
+/** Activations / internet packages / call packages switch at the top of the sidebar. */
+function MarketTabs({ value, onChange }: { value: MarketTab; onChange: (tab: MarketTab) => void }) {
+  const t = useT();
+  return (
+    <div role="tablist" aria-label={t("market.buyNumber")} className="grid shrink-0 grid-cols-3 gap-1 rounded-2xl bg-surface p-1.5 shadow-card">
+      {MARKET_TABS.map((x) => {
+        const on = x.value === value;
+        return (
+          <button
+            key={x.value}
+            role="tab"
+            type="button"
+            aria-selected={on}
+            onClick={() => onChange(x.value)}
+            className={cn(
+              "min-h-11 rounded-xl px-1.5 py-2 text-[14px] leading-tight font-semibold transition-colors sm:text-[15px]",
+              on ? "bg-primary text-white shadow-[0_4px_12px_rgba(192,4,8,0.3)]" : "text-fg hover:bg-surface-muted",
+            )}
+          >
+            {t(x.label)}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 

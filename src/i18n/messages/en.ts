@@ -423,6 +423,10 @@ export const en = {
   /* marketplace */
   "market.buyNumber": "Buy a number",
   "market.serviceSelection": "Service selection",
+  "market.tabActivations": "Activations",
+  "market.tabInternet": "Internet package",
+  "market.tabCalls": "Call package",
+  "market.allPackages": "All packages",
   "market.loadingCatalog": "Loading catalog",
   "market.loadingCatalogHint": "Services appear here once prices are synced. Refresh in a moment.",
   "market.allServices": "All services",
